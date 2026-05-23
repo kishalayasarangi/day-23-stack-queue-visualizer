@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Stack & Queue Visualizer</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div class="container">
+    <h1 class="app-title">Stack & Queue Visualizer</h1>
+    <p class="subtitle">Understand data structures through animation</p>
+
+    <!-- TABS -->
+    <div class="tabs">
+      <button class="tab active" id="tab-stack" onclick="switchTab('stack', this)">📚 Stack</button>
+      <button class="tab" id="tab-queue" onclick="switchTab('queue', this)">🚶 Queue</button>
+    </div>
+
+    <!-- STACK PANEL -->
+    <div class="panel" id="stackPanel">
+
+      <div class="panel-layout">
+        <!-- CONTROLS -->
+        <div class="controls-side">
+          <div class="info-box">
+            <h3>Stack — LIFO</h3>
+            <p>Last In, First Out. Like a stack of plates — you can only add or remove from the top.</p>
+            <div class="use-cases">
+              <span>Browser back button</span>
+              <span>Undo/Redo</span>
+              <span>Function calls</span>
+              <span>Expression parsing</span>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <input type="text" id="stackInput" placeholder="Enter value..." maxlength="4"/>
+            <button class="btn-primary" onclick="stackPush()">Push ↑</button>
+          </div>
+          <button class="btn-secondary" onclick="stackPop()">Pop ↓</button>
+          <button class="btn-clear" onclick="stackClear()">Clear All</button>
+
+          <div class="ds-stats">
+            <div class="ds-stat">
+              <span id="stackSize">0</span>
+              <label>Size</label>
+            </div>
+            <div class="ds-stat">
+              <span id="stackTop">—</span>
+              <label>Top</label>
+            </div>
+            <div class="ds-stat">
+              <span id="stackOps">0</span>
+              <label>Operations</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- VISUALIZER -->
+        <div class="visual-side">
+          <div class="stack-wrap">
+            <div class="stack-label top-label">← TOP</div>
+            <div class="stack-visual" id="stackVisual">
+              <div class="empty-state">Stack is empty</div>
+            </div>
+            <div class="stack-label bottom-label">← BOTTOM</div>
+            <div class="stack-base"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="log-card">
+        <h3>Operation Log</h3>
+        <ul class="log-list" id="stackLog">
+          <li class="log-empty">No operations yet</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- QUEUE PANEL -->
+    <div class="panel hidden" id="queuePanel">
+
+      <div class="panel-layout">
+        <!-- CONTROLS -->
+        <div class="controls-side">
+          <div class="info-box">
+            <h3>Queue — FIFO</h3>
+            <p>First In, First Out. Like a line at a ticket counter — first person in is first to be served.</p>
+            <div class="use-cases">
+              <span>Print queue</span>
+              <span>CPU scheduling</span>
+              <span>BFS algorithm</span>
+              <span>Customer service</span>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <input type="text" id="queueInput" placeholder="Enter value..." maxlength="4"/>
+            <button class="btn-primary" onclick="queueEnqueue()">Enqueue →</button>
+          </div>
+          <button class="btn-secondary" onclick="queueDequeue()">← Dequeue</button>
+          <button class="btn-clear" onclick="queueClear()">Clear All</button>
+
+          <div class="ds-stats">
+            <div class="ds-stat">
+              <span id="queueSize">0</span>
+              <label>Size</label>
+            </div>
+            <div class="ds-stat">
+              <span id="queueFront">—</span>
+              <label>Front</label>
+            </div>
+            <div class="ds-stat">
+              <span id="queueOps">0</span>
+              <label>Operations</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- VISUALIZER -->
+        <div class="visual-side">
+          <div class="queue-wrap">
+            <div class="queue-labels">
+              <span class="queue-label">REAR (in)</span>
+              <span class="queue-label">FRONT (out)</span>
+            </div>
+            <div class="queue-visual" id="queueVisual">
+              <div class="empty-state">Queue is empty</div>
+            </div>
+            <div class="queue-arrows">
+              <span class="arrow-label">→ Enqueue</span>
+              <span class="arrow-label">Dequeue →</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="log-card">
+        <h3>Operation Log</h3>
+        <ul class="log-list" id="queueLog">
+          <li class="log-empty">No operations yet</li>
+        </ul>
+      </div>
+
+    </div>
+
+  </div>
+
+  <footer>Day 23 of 120 · Kishalaya Sarangi · NIT Rourkela</footer>
+  <script src="script.js"></script>
+</body>
+</html>
